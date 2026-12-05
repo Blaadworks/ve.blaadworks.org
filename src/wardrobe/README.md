@@ -4,7 +4,15 @@ Add a transparent 64×64 Minecraft skin layer to `src/assets/wardrobe/`. Use the
 garment to its slot in `src/data/garments.json`. Texture paths are relative to `src/assets/wardrobe/`, without `.png`:
 
 ```json
-{ "name": { "en": "Linen shirt", "ru": "Льняная рубашка" }, "layers": ["clothing/top/linen_shirt"] }
+{
+    "name": {
+        "en": "Linen shirt",
+        "ru": "Льняная рубашка"
+    },
+    "layers": [
+        "clothing/top/linen_shirt"
+    ]
+}
 ```
 
 Each slot shows the first eight variants and a removal button. Use a layer object with `path` and a numeric RGB `tint`
