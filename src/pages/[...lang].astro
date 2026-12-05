@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import PixelIcon from '../components/PixelIcon.astro';
+import Combat from '../components/Combat.astro';
+import Magic from '../components/Magic.astro';
+import Wardrobe from '../components/Wardrobe.astro';
+import Quality from '../components/Quality.astro';
+import DungeonKey from '../components/DungeonKey.astro';
+import FloatingLogo from '../components/FloatingLogo.astro';
+import {translator} from '../data/language';
+
+export function getStaticPaths() {
+    return [undefined, 'en', 'ru'].map(lang => ({params: {lang}}));
+}
+
+const t = translator(Astro.params.lang);
+---
+
+<Layout>
+    <a class="skip-link" href="#combat">{t('Skip to mechanics', 'К механикам')}</a>
+    <Header/>
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero-scene" aria-hidden="true">
+                <div class="hero-room"></div>
+                <div class="hero-light"></div>
+                <div class="motes" aria-hidden="true">{Array.from({length: 12}, () => <i></i>)}</div>
+            </div>
+            <div class="wrap hero-inner">
+                <div class="hero-copy">
+                    <span class="genre"><PixelIcon name="gem" size={13}/> Action MMORPG</span>
+                    <h1 id="hero-title">Vanilla <span>Enchanced</span></h1>
+                    <p>{t('A Minecraft server where you choose how to fight. Take a blade in each hand or strike with lightning.', 'Minecraft-сервер, где ты выбираешь, как сражаться. Бери по клинку в каждую руку или бей молнией.')}</p>
+                    <a class="mechanics-link" href="#combat">{t('Explore the mechanics', 'Смотреть механики')}
+                        <PixelIcon name="down" size={19}/>
+                    </a>
+                </div>
+            </div>
+            <FloatingLogo/>
+            <div class="section-divider" aria-hidden="true"></div>
+        </section>
+        <Combat/>
+        <Magic/>
+        <Wardrobe/>
+        <Quality/>
+        <section class="chapter" id="plans" aria-labelledby="plans-title" tabindex="-1">
+            <div class="wrap dungeon-layout">
+                <DungeonKey/>
+                <header class="dungeon-heading">
+                    <p class="chapter-label">
+                        <PixelIcon name="layers"/>
+                        {t('Dungeons', 'Данжи')}</p>
+                    <h2 id="plans-title">{t('A new route every time', 'Каждый раз новый маршрут')}</h2>
+                    <p>{t('Each run generates a new path through the dungeon rooms. Dungeons vary in size and difficulty.', 'При каждом прохождении данж генерируется процедурно: комнаты соединяются в новый маршрут. Подземелья различаются по размеру и сложности.')}</p>
+                </header>
+            </div>
+        </section>
+    </main>
+    <Footer/>
+</Layout>

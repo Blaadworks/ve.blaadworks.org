@@ -1,0 +1,103 @@
+---
+const language = Astro.params.lang ?? 'en';
+const flagSrc = (code: string) => `/flags/${code === 'ru' ? 'ru' : 'gb'}.svg`;
+---
+<details class="language-picker">
+    <summary aria-label={language === 'ru' ? 'Язык сайта: русский' : 'Site language: English'}>
+        <img src={flagSrc(language)} width="32" height="20" alt=""/>
+    </summary>
+    <div>
+        {Object.entries({en: 'English', ru: 'Русский'}).map(([code, name]) => (
+            <a href={`/${code}/`} lang={code} hreflang={code} aria-current={code === language ? 'true' : undefined}>
+                <img src={flagSrc(code)} width="32" height="20" alt=""/>{name}
+            </a>
+        ))}
+    </div>
+</details>
+
+<script>
+    const picker = document.querySelector<HTMLDetailsElement>('.language-picker')!;
+    picker.addEventListener('toggle', () => {
+        if(!picker.open) return;
+        for(const link of picker.querySelectorAll('a')) {
+            link.search = location.search;
+            link.hash = location.hash;
+        }
+    });
+    picker.addEventListener('click', event => {
+        const link = (event.target as HTMLElement).closest('a');
+        if(link) {
+            try {
+                localStorage.setItem('site-language', link.lang);
+            } catch {
+            }
+        }
+    });
+    document.addEventListener('click', event => {
+        if(!picker.contains(event.target as Node)) picker.open = false;
+    });
+    picker.addEventListener('keydown', event => {
+        if(event.key === 'Escape' && picker.open) {
+            picker.open = false;
+            picker.querySelector('summary')!.focus();
+        }
+    });
+</script>
+
+<style>
+    details {
+        position: relative;
+        flex: none;
+        font-size: 15px;
+    }
+
+    summary {
+        display: flex;
+        align-items: center;
+        min-height: 38px;
+        cursor: pointer;
+        padding: 7px 9px;
+        border: 1px solid var(--line);
+        color: var(--brass);
+        list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary::after {
+        content: '';
+        display: inline-block;
+        margin: 0 1px 3px 8px;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        padding: 2px;
+        transform: rotate(45deg);
+    }
+
+    details[open] summary, summary:hover {
+        border-color: var(--brass);
+    }
+
+    div {
+        position: absolute;
+        z-index: 1;
+        top: calc(100% + 4px);
+        right: 0;
+        min-width: 100%;
+        background: var(--soot);
+        border: 1px solid var(--line);
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+    }
+
+    a[aria-current] {
+        color: var(--brass);
+    }
+</style>

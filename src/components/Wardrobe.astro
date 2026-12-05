@@ -1,0 +1,71 @@
+---
+import PixelIcon from './PixelIcon.astro';
+import {clothing, editableSlots, slotNames} from '../data/wardrobe';
+import {translator} from '../data/language';
+import RotationHint from './RotationHint.astro';
+const lang = Astro.params.lang === 'ru' ? 'ru' : 'en';
+const t = translator(lang);
+---
+<section class="wrap chapter character" id="character" aria-labelledby="character-title" tabindex="-1">
+    <div class="wardrobe">
+        <div class="wardrobe-intro">
+            <p class="chapter-label">
+                <PixelIcon name="cube"/>
+                {t('Character', 'Персонаж')}</p>
+            <h2 id="character-title">{t('Put together a look', 'Собери свой образ')}</h2>
+            <p>{t('Customize your appearance in the in-game editor. Here you can try on hats, clothes and shoes. Rotate the character to see the outfit from every angle.', 'В игре задай внешность в редакторе. Здесь примерь головной убор, подбери одежду и обувь. Поверни героиню, чтобы рассмотреть наряд со всех сторон.')}</p>
+        </div>
+        <div class="dressing-stage">
+            <span class="equipment-type">{t('Fitting room', 'Примерочная')}</span>
+            <div class="stage-ring"></div>
+            <img class="wardrobe-poster" src="/art/wardrobe-preview.webp" width="836" height="1122" loading="lazy"
+                 alt={t('A green-eyed character with twin braids, a flower crown and a denim jacket.', 'Героиня с зелёными глазами и двумя косами, в цветочном венке и джинсовке.')}/>
+            <div class="model-viewport">
+                <canvas hidden tabindex="0"
+                        aria-label={t('Female character model with large eyes', 'Женская модель персонажа с большими глазами')}
+                        aria-describedby="rotate-hint"></canvas>
+            </div>
+            <RotationHint id="rotate-hint"/>
+        </div>
+        <div class="dressing-controls">
+            <div class="model-options" hidden>
+                <label class="outfit-auto"><input type="checkbox" name="shuffle"
+                                                  checked/> {t('Try a random outfit every second', 'Случайный наряд каждую секунду')}
+                </label>
+                {editableSlots.map(slot => (
+                    <div class="slot-row" role="radiogroup" aria-labelledby={`slot-${slot}`}>
+                        <span class="slot-label" id={`slot-${slot}`}>{slotNames[lang][slot]}</span>
+                        <div class="choices">
+                            <label title={t('Remove', 'Снять')}><input type="radio" name={slot} value="-1"
+                                                                       aria-label={`${t('Remove', 'Снять')}: ${slotNames[lang][slot]}`}/><span
+                                aria-hidden="true">×</span></label>
+                            {clothing[slot].map(({name}, index) => (
+                                <label title={name[lang]}><input type="radio" name={slot} value={index}
+                                                                 aria-label={name[lang]}/><span><img alt="" width="30"
+                                                                                                     height="30"/></span></label>
+                            ))}
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    const stage = document.querySelector<HTMLElement>('.dressing-stage')!;
+    const loader = new IntersectionObserver(async([entry]) => {
+        if(!entry.isIntersecting) return;
+        loader.disconnect();
+        try {
+            const {mountWardrobe} = await import('../wardrobe/viewer');
+            await mountWardrobe(stage);
+        } catch(error) {
+            console.error('Wardrobe preview unavailable', error);
+            const hint = stage.querySelector<HTMLElement>('.model-hint')!;
+            hint.textContent = document.documentElement.lang === 'ru' ? 'Трёхмерный просмотр недоступен' : '3D preview unavailable';
+            hint.hidden = false;
+        }
+    }, {rootMargin: '250px'});
+    loader.observe(stage);
+</script>

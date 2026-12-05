@@ -1,0 +1,103 @@
+---
+import {borderColor, qualityColor} from '../quality/color';
+import {translator} from '../data/language';
+
+interface Props {
+    quality: number;
+}
+
+const {quality} = Astro.props;
+const t = translator(Astro.params.lang);
+const ringName = t('Gold ring with ruby', 'Золотое кольцо с рубином');
+const displayName = ringName.toUpperCase();
+const qualityLabel = t('Quality', 'Качество');
+const letters = '/art/quality/lettering.svg#';
+const width = 184;
+const height = 36;
+const right = width - 1;
+const bottom = height - 1;
+const perimeter = (right + bottom) * 2;
+const edges = [
+    {id: 'top', x: 0, y: 0, dx: perimeter, dy: 0},
+    {id: 'right', x: right, y: -right, dx: 0, dy: perimeter},
+    {id: 'bottom', x: right * 2 + bottom, y: bottom, dx: -perimeter, dy: 0},
+    {id: 'left', x: 0, y: perimeter, dx: 0, dy: -perimeter},
+];
+const value = quality.toFixed(4);
+---
+
+<svg class="ring-tooltip" tabindex="0" xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`}
+     width={width * 3} height={height * 3} shape-rendering="crispEdges" role="img" data-name={ringName}
+     data-quality-label={qualityLabel} aria-label={`${ringName}. ${qualityLabel} ${value}.`}>
+    <defs>
+        <linearGradient id="rim-colors">
+            {Array.from({length: 17}, (_, i) =>
+                <stop offset={i / 16} stop-color={borderColor(quality, i / 16)}/>)}
+        </linearGradient>
+        {edges.map(({id, x, y, dx, dy}) => (
+            <linearGradient id={`rim-${id}`} href="#rim-colors" gradientUnits="userSpaceOnUse" spreadMethod="repeat"
+                            x1={x} y1={y} x2={x + dx} y2={y + dy}>
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${dx} ${dy}`}
+                                  dur="4s" repeatCount="indefinite"/>
+            </linearGradient>
+        ))}
+    </defs>
+    <rect width="100%" height={height} fill="#000" fill-opacity={221 / 255}/>
+    <rect width="100%" height="1" fill="url(#rim-top)"/>
+    <rect x="100%" transform="translate(-1)" width="1" height={bottom} fill="url(#rim-right)"/>
+    <rect y={bottom} width="100%" height="1" fill="url(#rim-bottom)"/>
+    <rect y="1" width="1" height={bottom} fill="url(#rim-left)"/>
+    <rect x="100%" transform="translate(-23)" width="23" height="7" fill="url(#rim-top)"/>
+    <image href="/art/quality/ring-slot.png" x="6" y="6" width="24" height="24" style="image-rendering: pixelated"/>
+    <g data-tooltip-text>
+        {Astro.params.lang === 'ru' ?
+            <>
+                <text x="35" y="16" font-size="10" font-weight="bold"
+                      fill="color-mix(in srgb, var(--ink) 25%, black)">{displayName}</text>
+                <text x="34" y="15" font-size="10" font-weight="bold" fill="var(--ink)">{displayName}</text>
+            </> :
+            <>
+                <use href={`${letters}name`} x="35" y="9" fill="color-mix(in srgb, var(--ink) 25%, black)"/>
+                <use href={`${letters}name`} x="34" y="8" fill="var(--ink)"/>
+            </>}
+        <text x="35" y="27" font-size="10" fill="#2a2a2a">
+            <tspan data-grade>{t('Extraordinary', 'Необычное')}</tspan>
+            <tspan class="advanced-detail">{t(' Ring', ' кольцо')}</tspan>
+        </text>
+        <text x="34" y="26" font-size="10" fill="#a8a8a8">
+            <tspan data-grade>{t('Extraordinary', 'Необычное')}</tspan>
+            <tspan class="advanced-detail">{t(' Ring', ' кольцо')}</tspan>
+        </text>
+    </g>
+    <svg x="100%" width="1" height={height} overflow="visible">
+        <g class="advanced-detail">
+            <g transform="translate(-48 -9)">
+                <rect width="48" height="8" fill="#4d4d4d"/>
+                <rect data-marker x={1 + Math.round(45 * quality)} y="1" width="1" height="7" fill="#b2b2b2"/>
+                {Array.from({length: 46}, (_, i) =>
+                    <rect x={1 + i} y="1" width="1" height="6" fill={qualityColor(i / 45)}/>)}
+            </g>
+        </g>
+        {Array.from(value, (char, i) => (
+            <use data-digit href={`${letters}digit-${char === '.' ? 'dot' : char}`} x={-22 + i * 4 - (i > 1 ? 2 : 0)}
+                 y="1"/>
+        ))}
+    </svg>
+</svg>
+
+<script>
+    const tooltip = document.querySelector<SVGSVGElement>('.ring-tooltip')!;
+    const text = tooltip.querySelector<SVGGElement>('[data-tooltip-text]')!;
+    const demo = tooltip.parentElement!;
+
+    function fitTooltip() {
+        const bounds = text.getBBox();
+        const width = Math.ceil(bounds.x + bounds.width) + 6;
+        tooltip.viewBox.baseVal.width = width;
+        demo.style.setProperty('--tooltip-width', String(width));
+    }
+
+    new ResizeObserver(fitTooltip).observe(text);
+    document.fonts.ready.then(fitTooltip);
+    window.addEventListener('load', fitTooltip);
+</script>

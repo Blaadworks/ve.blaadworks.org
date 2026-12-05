@@ -1,0 +1,28 @@
+---
+import {translator} from '../data/language';
+import RotationHint from './RotationHint.astro';
+const t = translator(Astro.params.lang);
+---
+<div class="dungeon-art">
+    <img src="/art/combat-room-key.png" width="72" height="112" loading="lazy"
+         alt={t('Green combat room key', 'Зелёный ключ от боевой комнаты')}/>
+    <canvas hidden tabindex="0"
+            aria-label={t('3D model of a combat room key', 'Трёхмерная модель ключа от боевой комнаты')}
+            aria-describedby="key-hint"></canvas>
+    <RotationHint id="key-hint"/>
+</div>
+
+<script>
+    const stage = document.querySelector<HTMLElement>('.dungeon-art')!;
+    const loader = new IntersectionObserver(async([entry]) => {
+        if(!entry.isIntersecting) return;
+        loader.disconnect();
+        try {
+            const {mountKey} = await import('../dungeon/viewer');
+            await mountKey(stage);
+        } catch(error) {
+            console.error('Dungeon key preview unavailable', error);
+        }
+    }, {rootMargin: '250px'});
+    loader.observe(stage);
+</script>

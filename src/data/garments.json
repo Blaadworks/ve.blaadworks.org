@@ -1,0 +1,423 @@
+{
+    "footwear": [
+        {
+            "name": {
+                "en": "Leather boots",
+                "ru": "Кожаные сапоги"
+            },
+            "layers": [
+                "clothing/footwear/leather_boots"
+            ]
+        },
+        {
+            "name": {
+                "en": "Combat boots",
+                "ru": "Боевые сапоги"
+            },
+            "layers": [
+                "clothing/footwear/battle_boots"
+            ]
+        },
+        {
+            "name": {
+                "en": "Tall boots",
+                "ru": "Высокие сапоги"
+            },
+            "layers": [
+                "clothing/footwear/long_leather_boots"
+            ]
+        },
+        {
+            "name": {
+                "en": "Sneakers",
+                "ru": "Кеды"
+            },
+            "layers": [
+                {
+                    "path": "clothing/footwear/sneakers/skin",
+                    "tint": 13369344
+                },
+                "clothing/footwear/sneakers/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Blue sneakers",
+                "ru": "Синие кеды"
+            },
+            "layers": [
+                {
+                    "path": "clothing/footwear/sneakers/skin",
+                    "tint": 3432129
+                },
+                "clothing/footwear/sneakers/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Green sneakers",
+                "ru": "Зелёные кеды"
+            },
+            "layers": [
+                {
+                    "path": "clothing/footwear/sneakers/skin",
+                    "tint": 5475909
+                },
+                "clothing/footwear/sneakers/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Purple sneakers",
+                "ru": "Фиолетовые кеды"
+            },
+            "layers": [
+                {
+                    "path": "clothing/footwear/sneakers/skin",
+                    "tint": 8999086
+                },
+                "clothing/footwear/sneakers/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "White sneakers",
+                "ru": "Белые кеды"
+            },
+            "layers": [
+                {
+                    "path": "clothing/footwear/sneakers/skin",
+                    "tint": 16183775
+                },
+                "clothing/footwear/sneakers/skin_overlay"
+            ]
+        }
+    ],
+    "top": [
+        {
+            "name": {
+                "en": "White T-shirt",
+                "ru": "Белая футболка"
+            },
+            "layers": [
+                "clothing/top/white_t_shirt/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Cloud crop top",
+                "ru": "Топ с облаками"
+            },
+            "layers": [
+                "clothing/top/cloudy_croptop"
+            ]
+        },
+        {
+            "name": {
+                "en": "Flannel shirt",
+                "ru": "Фланелевая рубашка"
+            },
+            "layers": [
+                "clothing/top/flannel_shirt"
+            ]
+        },
+        {
+            "name": {
+                "en": "Helldivers T-shirt",
+                "ru": "Футболка Helldivers"
+            },
+            "layers": [
+                "clothing/top/hell_divers_t_shirt/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Plaid shirt",
+                "ru": "Рубашка в клетку"
+            },
+            "layers": [
+                {
+                    "path": "clothing/top/plaid_dress_shirt/skin_slim",
+                    "tint": 11546150
+                },
+                "clothing/top/plaid_dress_shirt/skin_slim_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Rainbow T-shirt",
+                "ru": "Радужная футболка"
+            },
+            "layers": [
+                "clothing/top/rainbow_t_shirt/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Striped shirt",
+                "ru": "Рубашка в полоску"
+            },
+            "layers": [
+                {
+                    "path": "clothing/top/striped_dress_shirt/skin_slim",
+                    "tint": 3949738
+                },
+                "clothing/top/striped_dress_shirt/skin_slim_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "T-shirt",
+                "ru": "Футболка"
+            },
+            "layers": [
+                "clothing/top/t_shirt/skin_slim"
+            ]
+        }
+    ],
+    "bottoms": [
+        {
+            "name": {
+                "en": "Jeans",
+                "ru": "Джинсы"
+            },
+            "layers": [
+                "clothing/bottoms/jeans"
+            ]
+        },
+        {
+            "name": {
+                "en": "Turquoise trousers",
+                "ru": "Бирюзовые брюки"
+            },
+            "layers": [
+                "clothing/bottoms/aqua_pants"
+            ]
+        },
+        {
+            "name": {
+                "en": "Basketball shorts",
+                "ru": "Баскетбольные шорты"
+            },
+            "layers": [
+                {
+                    "path": "clothing/bottoms/basketball_shorts/skin",
+                    "tint": 16711680
+                },
+                "clothing/bottoms/basketball_shorts/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Cargo trousers",
+                "ru": "Брюки с подсумками"
+            },
+            "layers": [
+                "clothing/bottoms/bundle_pants"
+            ]
+        },
+        {
+            "name": {
+                "en": "Ripped jeans",
+                "ru": "Рваные джинсы"
+            },
+            "layers": [
+                "clothing/bottoms/ripped_jeans"
+            ]
+        },
+        {
+            "name": {
+                "en": "Blue shorts",
+                "ru": "Синие шорты"
+            },
+            "layers": [
+                {
+                    "path": "clothing/bottoms/basketball_shorts/skin",
+                    "tint": 3692175
+                },
+                "clothing/bottoms/basketball_shorts/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Green shorts",
+                "ru": "Зелёные шорты"
+            },
+            "layers": [
+                {
+                    "path": "clothing/bottoms/basketball_shorts/skin",
+                    "tint": 5602626
+                },
+                "clothing/bottoms/basketball_shorts/skin_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "Black shorts",
+                "ru": "Чёрные шорты"
+            },
+            "layers": [
+                {
+                    "path": "clothing/bottoms/basketball_shorts/skin",
+                    "tint": 3355708
+                },
+                "clothing/bottoms/basketball_shorts/skin_overlay"
+            ]
+        }
+    ],
+    "outerwear": [
+        {
+            "name": {
+                "en": "Denim jacket",
+                "ru": "Джинсовка"
+            },
+            "layers": [
+                "clothing/outerwear/sherpa_lining_denim_jacket/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Apron",
+                "ru": "Фартук"
+            },
+            "layers": [
+                "clothing/outerwear/apron"
+            ]
+        },
+        {
+            "name": {
+                "en": "Chestplate",
+                "ru": "Боевой нагрудник"
+            },
+            "layers": [
+                "clothing/outerwear/battle_chestplate"
+            ]
+        },
+        {
+            "name": {
+                "en": "Soft cardigan",
+                "ru": "Мягкий кардиган"
+            },
+            "layers": [
+                "clothing/outerwear/comfy_cardigan/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Green sweater",
+                "ru": "Зелёный свитер"
+            },
+            "layers": [
+                "clothing/outerwear/green_sweater/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Coat",
+                "ru": "Пальто"
+            },
+            "layers": [
+                {
+                    "path": "clothing/outerwear/coat/skin_slim",
+                    "tint": 16777215
+                },
+                "clothing/outerwear/coat/skin_slim_overlay"
+            ]
+        },
+        {
+            "name": {
+                "en": "White leather jacket",
+                "ru": "Белая кожаная куртка"
+            },
+            "layers": [
+                "clothing/outerwear/white_leather_jacket"
+            ]
+        },
+        {
+            "name": {
+                "en": "Star sweater",
+                "ru": "Свитер со звёздами"
+            },
+            "layers": [
+                "clothing/outerwear/star_sweater/skin_slim"
+            ]
+        }
+    ],
+    "headwear": [
+        {
+            "name": {
+                "en": "Flower crown",
+                "ru": "Цветочный венок"
+            },
+            "layers": [
+                "clothing/headwear/pink_flower_crown"
+            ]
+        },
+        {
+            "name": {
+                "en": "Bandanna",
+                "ru": "Бандана"
+            },
+            "layers": [
+                {
+                    "path": "clothing/headwear/bandanna",
+                    "tint": 16777215
+                }
+            ]
+        },
+        {
+            "name": {
+                "en": "Battle mask",
+                "ru": "Боевая маска"
+            },
+            "layers": [
+                "clothing/headwear/battle_mask"
+            ]
+        },
+        {
+            "name": {
+                "en": "Fur hat with earflaps",
+                "ru": "Ушанка"
+            },
+            "layers": [
+                "clothing/headwear/fur_hat_with_earflaps"
+            ]
+        },
+        {
+            "name": {
+                "en": "Glasses",
+                "ru": "Очки"
+            },
+            "layers": [
+                "clothing/headwear/glasses/skin_slim"
+            ]
+        },
+        {
+            "name": {
+                "en": "Mossy hood",
+                "ru": "Мшистый капюшон"
+            },
+            "layers": [
+                "clothing/headwear/mossy_hood"
+            ]
+        },
+        {
+            "name": {
+                "en": "Rainbow beanie",
+                "ru": "Радужная шапка"
+            },
+            "layers": [
+                "clothing/headwear/rainbow_beanie"
+            ]
+        },
+        {
+            "name": {
+                "en": "Gold tiara",
+                "ru": "Золотая диадема"
+            },
+            "layers": [
+                "clothing/headwear/golden_chain_headpiece"
+            ]
+        }
+    ]
+}

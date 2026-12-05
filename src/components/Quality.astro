@@ -1,0 +1,68 @@
+---
+import RingTooltip from './RingTooltip.astro';
+import PixelIcon from './PixelIcon.astro';
+import {translator} from '../data/language';
+const t = translator(Astro.params.lang);
+const initialQuality = 0.3;
+---
+
+<section class="quality chapter" id="quality" aria-labelledby="quality-title" tabindex="-1">
+    <div class="wrap quality-layout" id="rarity">
+        <header class="quality-heading">
+            <p class="chapter-label">
+                <PixelIcon name="gem"/>
+                {t('Items', 'Предметы')}</p>
+            <h2 id="quality-title">{t('Item quality', 'Качество предмета')}</h2>
+            <p>{t('When an item appears in the world, it receives a random quality score. The higher the quality, the more bonus effects the item can gain.', 'Когда предмет появляется в мире, он получает случайное качество. Чем оно выше, тем больше дополнительных эффектов может получить предмет.')}</p>
+        </header>
+        <div class="quality-demo">
+            <RingTooltip quality={initialQuality}/>
+        </div>
+    </div>
+</section>
+
+<script>
+    import {borderColor, qualityColor} from '../quality/color';
+
+    const demo = document.querySelector<HTMLElement>('.quality-demo')!;
+    const tooltip = demo.querySelector<SVGSVGElement>('.ring-tooltip')!;
+    const digits = tooltip.querySelectorAll('use[data-digit]');
+    const stops = tooltip.querySelectorAll('#rim-colors stop');
+    const marker = tooltip.querySelector('[data-marker]')!;
+    const grades = document.documentElement.lang === 'ru'
+        ? ['Обычное', 'Необычное', 'Чудесное', 'Диковинное', 'Несравненное']
+        : ['Ordinary', 'Extraordinary', 'Marvelous', 'Quaint', 'Incomparable'];
+    const roll = Math.floor(Math.random() ** 2 * 10000);
+    const tier = Math.floor(roll / 2000);
+    const grade = grades[tier];
+    const quality = roll / 10000;
+    const value = quality.toFixed(4);
+    demo.style.setProperty('--ink', qualityColor(quality));
+    tooltip.querySelectorAll('[data-grade]').forEach(label => {
+        label.textContent = grade;
+    });
+    stops.forEach((stop, i) => stop.setAttribute('stop-color', borderColor(quality, i / (stops.length - 1))));
+    digits.forEach((digit, i) => {
+        digit.setAttribute('href', `/art/quality/lettering.svg#digit-${value[i] === '.' ? 'dot' : value[i]}`);
+    });
+    marker.setAttribute('x', String(1 + Math.round(45 * quality)));
+    tooltip.setAttribute('aria-label', `${tooltip.dataset.name}. ${grade}. ${tooltip.dataset.qualityLabel} ${value}.`);
+
+    function syncShift(event: KeyboardEvent) {
+        if(event.key === 'Shift') demo.toggleAttribute('data-shift', event.shiftKey);
+    }
+
+    window.addEventListener('keydown', syncShift);
+    window.addEventListener('keyup', syncShift);
+    window.addEventListener('blur', () => demo.removeAttribute('data-shift'));
+
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    function syncMotion() {
+        if(motion.matches) tooltip.pauseAnimations();
+        else tooltip.unpauseAnimations();
+    }
+
+    motion.addEventListener('change', syncMotion);
+    syncMotion();
+</script>

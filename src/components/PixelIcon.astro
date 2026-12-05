@@ -1,0 +1,20 @@
+---
+const paths = {
+    discord: 'M3 3h3v1h4V3h3v2h1v3h1v4h-1v1h-3v-2H5v2H2v-1H1V8h1V5h1zM4 7v2h2V7zm6 0v2h2V7z',
+    mail: 'M1 3h14v10H1zm2 2v1h2V5zm2 1v2h2V6zm2 2v2h2V8zm2-2v2h2V6zm2-1v1h2V5z',
+    down: 'M7 2h2v7h2V7h2v2h-2v2H9v2H7v-2H5V9H3V7h2v2h2z',
+    up: 'M7 3h2v2h2v2h2v2h-2V7H9v7H7V7H5v2H3V7h2V5h2z',
+    gem: 'M7 1h2v3h3v3h3v2h-3v3H9v3H7v-3H4V9H1V7h3V4h3z',
+    swords: 'M1 1h3v2h2v2h2v2H6v2H4V7H2V5H1zm11 0h3v4h-1v2h-2v2h-2v2H8v2H6v2H4v-2H2v-2h2V9h2V7h2V5h2V3h2zM1 8h2v2H1zm9 2h2v1h2v2h-2v2h-2v-2H8v-2h2zm3-2h2v2h-2z',
+    cube: 'M7 1h2v1h3v1h2v1h1v8h-2v1h-2v1H9v1H7v-1H5v-1H3v-1H1V4h1V3h2V2h3zm0 2v1H4v1h2v1h4V5h2V4H9V3zM3 7v4h2v1h2V8H5V7zm10 0h-2v1H9v4h2v-1h2z',
+    layers: 'M7 1h2v1h3v1h2v2h-2v1H9v1H7V6H4V5H2V3h2V2h3zM2 7h2v1h3v1h2V8h3V7h2v2h-2v1H9v1H7v-1H4V9H2zm0 4h2v1h3v1h2v-1h3v-1h2v2h-2v1H9v1H7v-1H4v-1H2z',
+};
+interface Props {
+    name: keyof typeof paths;
+    size?: number
+}
+const {name, size = 16} = Astro.props;
+---
+<svg aria-hidden="true" width={size} height={size} viewBox="0 0 16 16" fill="currentColor" shape-rendering="crispEdges">
+    <path d={paths[name]}/>
+</svg>
