@@ -1,41 +1,41 @@
 name: Deploy
 
 on:
-  push:
-    branches: [master]
-  workflow_dispatch:
+    push:
+        branches: [ master ]
+    workflow_dispatch:
 
 permissions:
-  contents: read
+    contents: read
 
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+    group: deploy
+    cancel-in-progress: false
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
+    deploy:
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+        -   uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v5
-        with:
-          node-version-file: package.json
-          cache: npm
+        -   uses: actions/setup-node@v5
+            with:
+                node-version-file: package.json
+                cache: npm
 
-      - run: npm ci
+        -   run: npm ci
 
-      - run: npm run build
+        -   run: npm run build
 
-      - name: Set up SSH
-        run: |
-          mkdir -p ~/.ssh
-          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
-          chmod 600 ~/.ssh/id_ed25519
+        -   name: Set up SSH
+            run: |
+                mkdir -p ~/.ssh
+                echo "${{ secrets.SSH_KEY }}" > ~/.ssh/id_ed25519
+                chmod 600 ~/.ssh/id_ed25519
 
-      - name: Upload
-        run: >
-          rsync -rltzO --delete --delay-updates
-          -e "ssh -p ${{ secrets.SSH_PORT || 22 }} -o StrictHostKeyChecking=no"
-          ./dist/ github@${{ secrets.SSH_HOST }}:/srv/http/ve.blaadworks.org/
+        -   name: Upload
+            run: >
+                rsync -rltzO --delete --delay-updates
+                -e "ssh -p ${{ secrets.SSH_PORT || 22 }} -o StrictHostKeyChecking=no"
+                ./dist/ github@${{ secrets.SSH_HOST }}:/srv/http/ve.blaadworks.org/
