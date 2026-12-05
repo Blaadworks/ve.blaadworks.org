@@ -38,4 +38,4 @@ jobs:
             run: >
                 rsync -rltzO --delete --delay-updates
                 -e "ssh -p ${{ secrets.SSH_PORT || 22 }} -o StrictHostKeyChecking=no"
-          ./dist/ github@${{ secrets.SSH_HOST }}:/srv/http/ve.blaadworks.org/home/
+                ./dist/ github@${{ secrets.SSH_HOST }}:/srv/http/ve.blaadworks.org/home/
