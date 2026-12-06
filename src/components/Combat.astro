@@ -45,7 +45,7 @@ const styles = [
                     </span>
                     <div class="weapons">
                         {style.items.map(item => <img src={`/art/${item}.png`} alt=""/>)}
-                        <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': [`${style.title[0]}. Drag or use the arrow keys to rotate.`,`${style.title[1]}. Потяни или используй стрелки, чтобы повернуть.`,]})}></canvas>
+                        <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': style.title})}></canvas>
                     </div>
                     <div class="slot-marks" aria-hidden="true"><i></i><i></i></div>
                 </div>

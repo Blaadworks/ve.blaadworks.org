@@ -3,7 +3,6 @@ import PixelIcon from './PixelIcon.astro';
 import {clothing, editableSlots, slotNames} from '../data/wardrobe';
 import {localizedAttributes} from '../data/language';
 import Localized from './Localized.astro';
-import RotationHint from './RotationHint.astro';
 
 const alt = ['A green-eyed character with twin braids, a flower crown and a denim jacket.', 'Героиня с зелёными глазами и двумя косами, в цветочном венке и джинсовке.'];
 ---
@@ -18,7 +17,7 @@ const alt = ['A green-eyed character with twin braids, a flower crown and a deni
                 <Localized text={['Put together a look', 'Собери свой образ']}/>
             </h2>
             <p>
-                <Localized text={['Customize your appearance in the in-game editor. Here you can try on hats, clothes and shoes. Rotate the character to see the outfit from every angle.', 'В игре задай внешность в редакторе. Здесь примерь головной убор, подбери одежду и обувь. Поверни героиню, чтобы рассмотреть наряд со всех сторон.']}/>
+                <Localized text={['Customize your appearance in the in-game editor. Here you can try on hats, clothes and shoes.', 'В игре задай внешность в редакторе. Здесь примерь головной убор, подбери одежду и обувь.']}/>
             </p>
         </div>
         <div class="dressing-stage">
@@ -26,12 +25,13 @@ const alt = ['A green-eyed character with twin braids, a flower crown and a deni
                 <Localized text={['Fitting room', 'Примерочная']}/>
             </span>
             <div class="stage-ring"></div>
-            <img class="wardrobe-poster" src="/art/wardrobe-preview.webp" width="836" height="1122" loading="lazy"
-                 alt={alt[0]} data-localized-attributes={JSON.stringify({alt})}/>
+            <img class="wardrobe-poster" src="/art/wardrobe-preview.webp" width="836" height="1122" loading="lazy" alt={alt[0]} data-localized-attributes={JSON.stringify({alt})}/>
             <div class="model-viewport">
-                <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['Female character model with large eyes', 'Женская модель персонажа с большими глазами']})} aria-describedby="rotate-hint"></canvas>
+                <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['Female character model with large eyes', 'Женская модель персонажа с большими глазами']})}></canvas>
             </div>
-            <RotationHint id="rotate-hint"/>
+            <p class="wardrobe-unavailable" hidden>
+                <Localized text={['3D preview unavailable', 'Трёхмерный просмотр недоступен']}/>
+            </p>
         </div>
         <div class="dressing-controls">
             <div class="model-options" hidden>
@@ -56,8 +56,6 @@ const alt = ['A green-eyed character with twin braids, a flower crown and a deni
     </div>
 </section>
 <script>
-    import {getLanguage, type Translation} from '../data/language';
-
     const stage = document.querySelector<HTMLElement>('.dressing-stage')!;
     const loader = new IntersectionObserver(async([entry]) => {
         if(!entry.isIntersecting) return;
@@ -67,12 +65,7 @@ const alt = ['A green-eyed character with twin braids, a flower crown and a deni
             await mountWardrobe(stage);
         } catch(error) {
             console.error('Wardrobe preview unavailable', error);
-            const hint = stage.querySelector<HTMLElement>('.model-hint')!;
-            const message: Translation = ['3D preview unavailable', 'Трёхмерный просмотр недоступен'];
-            const text = hint.querySelector('[data-localized-text]')!;
-            text.setAttribute('data-localized-text', JSON.stringify(message));
-            text.textContent = message[getLanguage() === 'ru' ? 1 : 0];
-            hint.hidden = false;
+            stage.querySelector<HTMLElement>('.wardrobe-unavailable')!.hidden = false;
         }
     }, {rootMargin: '250px'});
     loader.observe(stage);

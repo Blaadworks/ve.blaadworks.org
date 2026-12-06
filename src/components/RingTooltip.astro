@@ -7,10 +7,12 @@ interface Props {
 }
 
 const {quality} = Astro.props;
-const ringName: Translation = ['Gold ring with ruby', 'Золотое кольцо с рубином'];
+const ringName: Translation = ['Gold Ring', 'Золотое кольцо'];
+const uppercaseName = ringName.map(name => name.toUpperCase());
 const letters = '/art/quality/lettering.svg#';
-const width = 184;
+const width = 160;
 const height = 36;
+const badgeWidth = 23;
 const right = width - 1;
 const bottom = height - 1;
 const perimeter = (right + bottom) * 2;
@@ -22,7 +24,7 @@ const edges = [
 ];
 const value = quality.toFixed(4);
 ---
-<svg class="ring-tooltip" tabindex="0" xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} width={width * 3} height={height * 3} shape-rendering="crispEdges" role="img" {...localizedAttributes({'data-name': ringName, 'data-quality-label': ['Quality', 'Качество']})} aria-label={`${ringName[0]}. Quality ${value}.`}>
+<svg class="ring-tooltip" xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} shape-rendering="crispEdges" role="img" data-badge-width={badgeWidth} {...localizedAttributes({'data-name': ringName, 'data-quality-label': ['Quality', 'Качество']})} aria-label={`${ringName[0]}. Quality ${value}.`}>
     <defs>
         <linearGradient id="rim-colors">
             {Array.from({length: 17}, (_, i) =>
@@ -39,34 +41,28 @@ const value = quality.toFixed(4);
     <rect x="100%" transform="translate(-1)" width="1" height={bottom} fill="url(#rim-right)"/>
     <rect y={bottom} width="100%" height="1" fill="url(#rim-bottom)"/>
     <rect y="1" width="1" height={bottom} fill="url(#rim-left)"/>
-    <rect x="100%" transform="translate(-23)" width="23" height="7" fill="url(#rim-top)"/>
+    <rect x="100%" transform={`translate(${-badgeWidth})`} width={badgeWidth} height="7" fill="url(#rim-top)"/>
     <image href="/art/quality/ring-slot.png" x="6" y="6" width="24" height="24" style="image-rendering: pixelated"/>
-    <g data-tooltip-text>
-        <g data-ring-language="ru">
-            <text x="35" y="16" font-size="10" font-weight="bold" fill="color-mix(in srgb, var(--ink) 25%, black)">{ringName[1].toUpperCase()}</text>
-            <text x="34" y="15" font-size="10" font-weight="bold" fill="var(--ink)">{ringName[1].toUpperCase()}</text>
-        </g>
-        <g data-ring-language="en">
-            <use href={`${letters}name`} x="35" y="9" fill="color-mix(in srgb, var(--ink) 25%, black)"/>
-            <use href={`${letters}name`} x="34" y="8" fill="var(--ink)"/>
-        </g>
+    <g data-ring-title font-size="10" font-weight="bold">
+        <text x="35" y="16" fill="color-mix(in srgb, var(--ink) 25%, black)" data-localized-text={JSON.stringify(uppercaseName)}>{uppercaseName[0]}</text>
+        <text x="34" y="15" fill="var(--ink)" data-localized-text={JSON.stringify(uppercaseName)}>{uppercaseName[0]}</text>
+    </g>
+    <g data-ring-subtitle>
         <text x="35" y="27" font-size="10" fill="#2a2a2a">
-            <tspan data-grade>Extraordinary</tspan>
-            <tspan class="advanced-detail" data-localized-text={JSON.stringify([' Ring', ' кольцо'])}>{' Ring'}</tspan>
+            <tspan data-grade>Ordinary</tspan>
+            <tspan data-localized-text={JSON.stringify([' Ring', ' кольцо'])}>{' Ring'}</tspan>
         </text>
         <text x="34" y="26" font-size="10" fill="#a8a8a8">
-            <tspan data-grade>Extraordinary</tspan>
-            <tspan class="advanced-detail" data-localized-text={JSON.stringify([' Ring', ' кольцо'])}>{' Ring'}</tspan>
+            <tspan data-grade>Ordinary</tspan>
+            <tspan data-localized-text={JSON.stringify([' Ring', ' кольцо'])}>{' Ring'}</tspan>
         </text>
     </g>
     <svg x="100%" width="1" height={height} overflow="visible">
-        <g class="advanced-detail">
-            <g transform="translate(-48 -9)">
-                <rect width="48" height="8" fill="#4d4d4d"/>
-                <rect data-marker x={1 + Math.round(45 * quality)} y="1" width="1" height="7" fill="#b2b2b2"/>
-                {Array.from({length: 46}, (_, i) =>
-                    <rect x={1 + i} y="1" width="1" height="6" fill={qualityColor(i / 45)}/>)}
-            </g>
+        <g transform="translate(-48 -9)">
+            <rect width="48" height="8" fill="#4d4d4d"/>
+            <rect data-marker x={1 + Math.round(45 * quality)} width="1" height="8" fill="#b2b2b2"/>
+            {Array.from({length: 46}, (_, i) =>
+                <rect x={1 + i} y="1" width="1" height="6" fill={qualityColor(i / 45)}/>)}
         </g>
         {Array.from(value, (char, i) => (
             <use data-digit href={`${letters}digit-${char === '.' ? 'dot' : char}`} x={-22 + i * 4 - (i > 1 ? 2 : 0)} y="1"/>
@@ -75,17 +71,24 @@ const value = quality.toFixed(4);
 </svg>
 <script>
     const tooltip = document.querySelector<SVGSVGElement>('.ring-tooltip')!;
-    const text = tooltip.querySelector<SVGGElement>('[data-tooltip-text]')!;
+    const title = tooltip.querySelector<SVGGElement>('[data-ring-title]')!;
+    const subtitle = tooltip.querySelector<SVGGElement>('[data-ring-subtitle]')!;
     const demo = tooltip.parentElement!;
 
     function fitTooltip() {
-        const bounds = text.getBBox();
-        const width = Math.ceil(bounds.x + bounds.width) + 6;
+        const titleBounds = title.getBBox();
+        const subtitleBounds = subtitle.getBBox();
+        const width = Math.ceil(Math.max(
+            titleBounds.x + titleBounds.width + Number(tooltip.dataset.badgeWidth) + 4,
+            subtitleBounds.x + subtitleBounds.width + 6,
+        ));
         tooltip.viewBox.baseVal.width = width;
         demo.style.setProperty('--tooltip-width', String(width));
     }
 
-    new ResizeObserver(fitTooltip).observe(text);
+    const observer = new ResizeObserver(fitTooltip);
+    observer.observe(title);
+    observer.observe(subtitle);
     document.fonts.ready.then(fitTooltip);
     window.addEventListener('load', fitTooltip);
 </script>

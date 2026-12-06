@@ -38,7 +38,6 @@ export function mountLitItem(stage: HTMLElement, model: Object3D, frameRadius: n
     const initialRotation = new Quaternion();
     const releasedRotation = new Quaternion();
     const posters = stage.querySelectorAll('img');
-    const hint = stage.querySelector<HTMLElement>('.model-hint');
     let returnTimer = 0;
     let returnStart: number | undefined;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -107,7 +106,6 @@ export function mountLitItem(stage: HTMLElement, model: Object3D, frameRadius: n
     function showPreview(ready: boolean) {
         canvas.hidden = !ready;
         for(const poster of posters) poster.hidden = ready;
-        if(hint) hint.hidden = !ready;
     }
 
     const axis = new Vector3();

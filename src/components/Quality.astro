@@ -2,7 +2,7 @@
 import RingTooltip from './RingTooltip.astro';
 import PixelIcon from './PixelIcon.astro';
 import Localized from './Localized.astro';
-const initialQuality = 0.3;
+const initialQuality = 0.1255;
 ---
 <section class="quality chapter" id="quality" aria-labelledby="quality-title" tabindex="-1">
     <div class="wrap quality-layout" id="rarity">
@@ -20,6 +20,9 @@ const initialQuality = 0.3;
         </header>
         <div class="quality-preview">
             <div class="quality-demo">
+                <span class="equipment-type">
+                    <Localized text={['Tooltip', 'Тултип']}/>
+                </span>
                 <RingTooltip quality={initialQuality}/>
             </div>
             <label class="quality-control">
@@ -66,18 +69,10 @@ const initialQuality = 0.3;
         slider.setAttribute('aria-valuetext', `${value} — ${grade}`);
     }
 
-    slider.valueAsNumber = Math.floor(Math.random() ** 2 * 10000) / 10000;
+    slider.valueAsNumber = Math.floor(Math.random() ** 3 * 10000) / 10000;
     slider.addEventListener('input', syncQuality);
     document.addEventListener('site-language-change', syncQuality);
     syncQuality();
-
-    function syncShift(event: KeyboardEvent) {
-        if(event.key === 'Shift') demo.toggleAttribute('data-shift', event.shiftKey);
-    }
-
-    window.addEventListener('keydown', syncShift);
-    window.addEventListener('keyup', syncShift);
-    window.addEventListener('blur', () => demo.removeAttribute('data-shift'));
 
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
 

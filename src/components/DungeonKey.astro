@@ -1,14 +1,15 @@
 ---
 import {localizedAttributes} from '../data/language';
-import RotationHint from './RotationHint.astro';
+import Localized from './Localized.astro';
 
 const alt = ['Green combat room key', 'Зелёный ключ от боевой комнаты'];
 ---
 <div class="dungeon-art">
-    <img src="/art/combat-room-key.png" width="72" height="112" loading="lazy"
-         alt={alt[0]} data-localized-attributes={JSON.stringify({alt})}/>
-    <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['3D model of a combat room key', 'Трёхмерная модель ключа от боевой комнаты']})} aria-describedby="key-hint"></canvas>
-    <RotationHint id="key-hint"/>
+    <span class="equipment-type">
+        <Localized text={['Key', 'Ключ']}/>
+    </span>
+    <img src="/art/combat-room-key.png" width="72" height="112" loading="lazy" alt={alt[0]} data-localized-attributes={JSON.stringify({alt})}/>
+    <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['3D model of a combat room key', 'Трёхмерная модель ключа от боевой комнаты']})}></canvas>
 </div>
 <script>
     const stage = document.querySelector<HTMLElement>('.dungeon-art')!;

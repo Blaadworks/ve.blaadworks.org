@@ -411,12 +411,16 @@ h1 span {
 }
 
 .weapon-art, .dressing-stage, .quality-demo, .dungeon-art, .reaction {
+    --label-inset: 11.5px;
     position: relative;
     isolation: isolate;
     overflow: hidden;
     background-color: var(--plate);
-    background-image: linear-gradient(90deg, #f6eddb08 1px, transparent 1px), linear-gradient(#f6eddb08 1px, transparent 1px), radial-gradient(ellipse at center, transparent, #110f1070);
-    background-size: 20px 20px, 20px 20px, 100% 100%;
+    background-image: linear-gradient(90deg, transparent 9.5px, #f6eddb08 9.5px 10.5px, transparent 10.5px),
+    linear-gradient(transparent 9.5px, #f6eddb08 9.5px 10.5px, transparent 10.5px),
+    radial-gradient(ellipse at center, transparent, #110f1070);
+    background-size: 20px 100%, 100% 20px, 100% 100%;
+    background-position: center;
     border: 1px solid var(--edge);
 }
 
@@ -441,7 +445,7 @@ h1 span {
 .equipment-type {
     position: absolute;
     z-index: 1;
-    inset: 13px auto auto 15px;
+    inset: var(--label-inset) auto auto var(--label-inset);
     color: #e6e2d7;
     font-size: 12px;
     padding: 2px 7px;
@@ -529,8 +533,8 @@ h1 span {
 .slot-marks {
     display: flex;
     position: absolute;
-    bottom: 15px;
-    right: 15px;
+    bottom: var(--label-inset);
+    right: var(--label-inset);
     gap: 3px;
 }
 
@@ -543,10 +547,6 @@ h1 span {
 
 .rapier .slot-marks i + i {
     background: transparent;
-}
-
-.greatsword .slot-marks {
-    gap: 0;
 }
 
 .weapon h3, .reaction h3 {
@@ -596,10 +596,6 @@ h1 span {
     --edge: #62566c;
     --light: #b0a6c4;
     padding: 28px 32px 34px;
-}
-
-.reaction .chapter-label {
-    color: #d6bce6;
 }
 
 .reaction-chart {
@@ -693,7 +689,7 @@ h1 span {
     object-fit: contain;
 }
 
-.model-hint {
+.wardrobe-unavailable {
     position: absolute;
     inset: auto 0 10px;
     text-align: center;
@@ -826,6 +822,10 @@ h1 span {
     align-items: center;
 }
 
+.quality-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+}
+
 .quality-heading h2 ~ p, .dungeon-heading h2 ~ p {
     margin-top: 14px;
     max-width: 46ch;
@@ -833,7 +833,7 @@ h1 span {
 }
 
 .quality-preview {
-    --ink: #8edb48;
+    --ink: #c6c6c6;
     display: grid;
     justify-items: center;
     gap: 10px;
@@ -863,44 +863,23 @@ h1 span {
     --plate: #2d3028;
     --edge: #535944;
     --light: #a0a884;
-    --inset: clamp(16px, 3vw, 36px);
-    --tooltip-width: 184;
-    --pixel: 3px;
-    width: 100%;
-    max-width: calc(var(--tooltip-width) * var(--pixel) + 2 * var(--inset) + 2px);
+    --inset: clamp(8px, 3vw - 8px, 28px);
+    --tooltip-max-width: 160;
+    --tooltip-width: var(--tooltip-max-width);
+    --pixel: 3.5px;
+    width: calc(92% - 16px);
+    max-width: calc(var(--tooltip-max-width) * var(--pixel) + 2 * var(--inset) + 2px);
     padding: var(--inset);
+    padding-block: max(var(--inset), 30px);
 }
 
 .ring-tooltip {
-    width: 100%;
+    display: block;
+    width: min(100%, calc(100% * var(--tooltip-width) / var(--tooltip-max-width)));
     height: auto;
     overflow: visible;
-}
-
-:lang(en) > [data-ring-language="ru"], :lang(ru) > [data-ring-language="en"] {
-    display: none;
-}
-
-.advanced-detail {
-    display: none;
-}
-
-.quality-demo[data-shift]:is(:hover, :focus-within) .ring-tooltip {
-    margin-top: calc(100% * 9 / var(--tooltip-width));
-}
-
-.quality-demo[data-shift]:is(:hover, :focus-within) .advanced-detail {
-    display: initial;
-}
-
-@media (hover: none) {
-    .quality-demo .ring-tooltip {
-        margin-top: calc(100% * 9 / var(--tooltip-width));
-    }
-
-    .advanced-detail {
-        display: initial;
-    }
+    margin-top: calc(100% * 9 / var(--tooltip-max-width));
+    margin-inline: auto;
 }
 
 .dungeon-art {
@@ -1161,7 +1140,7 @@ footer a:hover {
     }
 
     .quality-demo {
-        --pixel: 2px;
+        --pixel: 2.4px;
     }
 }
 
@@ -1240,7 +1219,7 @@ footer a:hover {
     }
 
     .reaction-chart {
-        margin-block: 12px;
+        margin-block: 18px 12px;
     }
 
     .reaction h3 {
