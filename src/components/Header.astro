@@ -1,11 +1,14 @@
 ---
 import PixelIcon from './PixelIcon.astro';
 import LanguagePicker from './LanguagePicker.astro';
+import {topId} from '../data/anchors';
 ---
 <header class="masthead">
     <div class="wrap masthead-inner">
-        <a class="brand" href="#top"><img src="/favicon.svg" alt="" width="33" height="33"/>Vanilla Enchanced</a>
-        <span class="edition"><PixelIcon name="cube" size={15}/> Java Edition</span>
+        <a class="brand" href={`#${topId}`}><img src="/favicon.svg" alt="" width="33" height="33"/>Vanilla Enchanced</a>
+        <span class="edition">
+            <PixelIcon name="cube" size={15}/>
+            Java Edition</span>
         <LanguagePicker/>
     </div>
 </header>

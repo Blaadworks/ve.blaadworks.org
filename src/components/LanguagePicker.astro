@@ -1,49 +1,55 @@
 ---
-const language = Astro.params.lang ?? 'en';
+import {localizedAttributes} from '../data/language';
+
 const flagSrc = (code: string) => `/flags/${code === 'ru' ? 'ru' : 'gb'}.svg`;
 ---
 <details class="language-picker">
-    <summary aria-label={language === 'ru' ? 'Язык сайта: русский' : 'Site language: English'}>
-        <img src={flagSrc(language)} width="32" height="20" alt=""/>
+    <summary {...localizedAttributes({'aria-label': ['Site language: English', 'Язык сайта: русский']})}>
+        <img {...localizedAttributes({src: [flagSrc('en'), flagSrc('ru')]})} width="32" height="20" alt=""/>
     </summary>
     <div>
         {Object.entries({en: 'English', ru: 'Русский'}).map(([code, name]) => (
-            <a href={`/${code}/`} lang={code} hreflang={code} aria-current={code === language ? 'true' : undefined}>
+            <button type="button" lang={code} aria-pressed={code === 'en' ? 'true' : 'false'}>
                 <img src={flagSrc(code)} width="32" height="20" alt=""/>{name}
-            </a>
+            </button>
         ))}
     </div>
 </details>
-
 <script>
+    import {preferredLanguage, setLanguage, type Language} from '../data/language';
+
     const picker = document.querySelector<HTMLDetailsElement>('.language-picker')!;
-    picker.addEventListener('toggle', () => {
-        if(!picker.open) return;
-        for(const link of picker.querySelectorAll('a')) {
-            link.search = location.search;
-            link.hash = location.hash;
-        }
-    });
-    picker.addEventListener('click', event => {
-        const link = (event.target as HTMLElement).closest('a');
-        if(link) {
+    const summary = picker.querySelector('summary')!;
+    const buttons = picker.querySelectorAll('button');
+
+    function applyLanguage(language: Language) {
+        setLanguage(language);
+        for(const button of buttons) button.setAttribute('aria-pressed', String(button.lang === language));
+    }
+
+    for(const button of buttons) {
+        button.addEventListener('click', () => {
+            const language = button.lang as Language;
             try {
-                localStorage.setItem('site-language', link.lang);
+                localStorage.setItem('site-language', language);
             } catch {
             }
-        }
-    });
+            applyLanguage(language);
+            picker.open = false;
+            summary.focus({preventScroll: true});
+        });
+    }
     document.addEventListener('click', event => {
         if(!picker.contains(event.target as Node)) picker.open = false;
     });
     picker.addEventListener('keydown', event => {
         if(event.key === 'Escape' && picker.open) {
             picker.open = false;
-            picker.querySelector('summary')!.focus();
+            summary.focus();
         }
     });
+    applyLanguage(preferredLanguage());
 </script>
-
 <style>
     details {
         position: relative;
@@ -90,14 +96,20 @@ const flagSrc = (code: string) => `/flags/${code === 'ru' ? 'ru' : 'gb'}.svg`;
         border: 1px solid var(--line);
     }
 
-    a {
+    button {
         display: flex;
         align-items: center;
         gap: 8px;
+        width: 100%;
         padding: 8px 14px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
     }
 
-    a[aria-current] {
+    button[aria-pressed="true"], button:hover {
         color: var(--brass);
     }
 </style>

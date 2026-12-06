@@ -1,13 +1,10 @@
 ---
-import {translator} from '../data/language';
-const t = translator(Astro.params.lang);
+import {localizedAttributes} from '../data/language';
 ---
 <div class="floating-logo">
     <img src="/favicon.svg" alt="Vanilla Enchanced"/>
-    <canvas hidden tabindex="0"
-            aria-label={t('Vanilla Enchanced logo. Drag or use the arrow keys to rotate.', 'Логотип Vanilla Enchanced. Потяни или используй стрелки, чтобы повернуть.')}></canvas>
+    <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['Vanilla Enchanced logo. Drag or use the arrow keys to rotate.', 'Логотип Vanilla Enchanced. Потяни или используй стрелки, чтобы повернуть.']})}></canvas>
 </div>
-
 <style>
     .floating-logo {
         position: absolute;
@@ -48,7 +45,6 @@ const t = translator(Astro.params.lang);
         }
     }
 </style>
-
 <script>
     import {createPixelItem} from '../pixelItem';
     import {mountLitItem} from '../itemViewer';

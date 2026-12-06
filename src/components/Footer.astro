@@ -1,35 +1,54 @@
 ---
 import PixelIcon from './PixelIcon.astro';
-import {translator} from '../data/language';
-const t = translator(Astro.params.lang);
+import Localized from './Localized.astro';
+import {topId} from '../data/anchors';
 ---
-
 <footer id="contacts">
     <div class="section-divider" aria-hidden="true"></div>
     <div class="wrap">
         <div class="footer-main">
             <div>
-                <a class="brand" href="#top"><img src="/favicon.svg" alt="" width="28" height="28"/>Vanilla
+                <a class="brand" href={`#${topId}`}><img src="/favicon.svg" alt="" width="28" height="28"/>Vanilla
                     Enchanced</a>
-                <p>{t('An independent MMORPG server for Minecraft: Java Edition by', 'Независимый MMORPG-сервер для Minecraft: Java Edition от студии')}
-                    <a href="https://blaadworks.org/">Blaadworks</a>.</p>
+                <p>
+                    <Localized text={['An independent Minecraft server by', 'Независимый сервер Minecraft от']}/>
+                    {' '}
+                    <a href="https://blaadworks.org/">Blaadworks</a>.
+                </p>
             </div>
             <div>
-                <h2>{t('Contact us', 'Связаться с нами')}</h2>
-                <address>
+                <h2>
+                    <Localized text={['Links', 'Ссылки']}/>
+                </h2>
+                <div class="footer-links">
+                    <a href="https://github.com/Blaadworks/ve.blaadworks.org">
+                        <PixelIcon name="github"/>
+                        GitHub</a>
+                </div>
+            </div>
+            <div>
+                <h2>
+                    <Localized text={['Contact us', 'Связаться с нами']}/>
+                </h2>
+                <address class="footer-links">
                     <a href="https://discord.gg/x22Q3nC33u">
                         <PixelIcon name="discord"/>
-                        {t('Discord community', 'Сообщество в Discord')}</a>
+                        <Localized text={['Discord community', 'Сообщество в Discord']}/>
+                    </a>
                     <a href="mailto:vanillarpmc@gmail.com">
                         <PixelIcon name="mail"/>
-                        {t('Email', 'Электронная почта')}</a>
+                        <Localized text={['Email', 'Электронная почта']}/>
+                    </a>
                 </address>
             </div>
         </div>
-        <p class="footer-notice">{t('Vanilla Enchanced is not an official Minecraft product. It is not affiliated with or endorsed by Mojang Studios, Microsoft, or their projects. Minecraft is a trademark of Microsoft.', 'Vanilla Enchanced не является официальным продуктом Minecraft. Проект не связан с Mojang Studios, Microsoft или их проектами и не одобрен ими. Minecraft — товарный знак Microsoft.')}</p>
+        <p class="footer-notice">
+            <Localized text={['Vanilla Enchanced is not an official Minecraft product. It is not affiliated with or endorsed by Mojang Studios, Microsoft, or their projects. Minecraft is a trademark of Microsoft.', 'Vanilla Enchanced не является официальным продуктом Minecraft. Проект не связан с Mojang Studios, Microsoft или их проектами и не одобрен ими. Minecraft — товарный знак Microsoft.']}/>
+        </p>
         <div class="footer-inner">
             <small>© {new Date().getFullYear()} Blaadworks</small>
-            <a class="back-top" href="#top">{t('Back to top', 'Наверх')}
+            <a class="back-top" href={`#${topId}`}>
+                <Localized text={['Back to top', 'Наверх']}/>
                 <PixelIcon name="up" size={15}/>
             </a>
         </div>

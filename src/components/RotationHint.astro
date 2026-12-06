@@ -1,11 +1,10 @@
 ---
-import {translator} from '../data/language';
+import Localized from './Localized.astro';
 
 interface Props {
     id: string;
 }
-
-const t = translator(Astro.params.lang);
 ---
-<p class="model-hint" id={Astro.props.id}
-   hidden>{t('Drag or use the arrow keys to rotate', 'Потяни или используй стрелки для поворота')}</p>
+<p class="model-hint" id={Astro.props.id} hidden>
+    <Localized text={['Drag or use the arrow keys to rotate', 'Потяни или используй стрелки для поворота']}/>
+</p>

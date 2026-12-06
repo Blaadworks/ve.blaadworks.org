@@ -1,25 +1,32 @@
 ---
 import PixelIcon from './PixelIcon.astro';
-import {translator} from '../data/language';
-const t = translator(Astro.params.lang);
+import Localized from './Localized.astro';
+import {localizedAttributes} from '../data/language';
 const spells = [
-    ['blink', t('Blink', 'Скачок'), t('Look at a block and teleport to it. Use it to reposition before you strike.', 'Посмотри на блок и переместись к нему. Так можно сменить позицию перед ударом.')],
-    ['lightning_arc', t('Lightning arc', 'Дуга молнии'), t('Aim a bolt at your target. The arc also hits anyone standing nearby.', 'Направь разряд в цель. Дуга заденет и тех, кто стоит рядом.')],
-    ['magic_shield', t('Magic shield', 'Магический щит'), t('Hold the spell to raise a shield in front of you. Turn and the shield follows your gaze.', 'Удерживай заклинание, чтобы выставить щит перед собой. Повернись — щит последует за взглядом.')],
-];
+    ['blink', ['Blink', 'Скачок'], ['Look at a block and teleport to it. Use it to reposition before you strike.', 'Посмотри на блок и переместись к нему. Так можно сменить позицию перед ударом.']],
+    ['lightning_arc', ['Lightning arc', 'Дуга молнии'], ['Aim a bolt at your target. The arc also hits anyone standing nearby.', 'Направь разряд в цель. Дуга заденет и тех, кто стоит рядом.']],
+    ['magic_shield', ['Magic shield', 'Магический щит'], ['Hold the spell to raise a shield in front of you. Turn and the shield follows your gaze.', 'Удерживай заклинание, чтобы выставить щит перед собой. Повернись — щит последует за взглядом.']],
+] as const;
 ---
 <section class="magic chapter" id="magic" aria-labelledby="magic-title" tabindex="-1">
     <div class="wrap magic-layout">
         <div class="magic-heading">
             <p class="chapter-label">
                 <PixelIcon name="layers"/>
-                {t('Magic', 'Магия')}</p>
-            <h2 id="magic-title">{t('Turn the tide of battle', 'Смени ход боя')}</h2>
+                <Localized text={['Magic', 'Магия']}/>
+            </p>
+            <h2 id="magic-title">
+                <Localized text={['Turn the tide of battle', 'Смени ход боя']}/>
+            </h2>
             <dl class="spellbook">
                 {spells.map(([image, title, text]) => (
                     <div class="spell">
-                        <dt><img src={`/art/${image}.png`} width="48" height="48" loading="lazy" alt=""/>{title}</dt>
-                        <dd>{text}</dd>
+                        <dt><img src={`/art/${image}.png`} width="48" height="48" loading="lazy" alt=""/>
+                            <Localized text={title}/>
+                        </dt>
+                        <dd>
+                            <Localized text={text}/>
+                        </dd>
                     </div>
                 ))}
             </dl>
@@ -27,9 +34,9 @@ const spells = [
         <div class="reaction">
             <p class="chapter-label">
                 <PixelIcon name="gem"/>
-                {t('Elemental reaction', 'Реакция стихий')}</p>
-            <svg class="reaction-chart" viewBox="0 0 400 146" fill="none"
-                 aria-label={t('Water and electricity', 'Вода и электричество')} role="img">
+                <Localized text={['Elemental reaction', 'Реакция стихий']}/>
+            </p>
+            <svg class="reaction-chart" viewBox="0 0 400 146" fill="none" {...localizedAttributes({'aria-label': ['Water and electricity', 'Вода и электричество']})} role="img">
                 <path d="M0 92h400M0 66h400" stroke="#7f829c" stroke-opacity=".2" stroke-dasharray="2 6"/>
                 <g fill="#659bad">
                     <path d="M99 17h10v16h8v15h9v11h8v12h7v25h-8v12h-13v8H91v-6H78V99h-8V74h6V61h8V46h9V33h6z"/>
@@ -37,14 +44,16 @@ const spells = [
                 <path d="M98 47h6v17h-7v12h-6v16h-9V76h7V61h9z" fill="#c2eff0"/>
                 <path d="M111 107h11v-7h9V83h10v13h-8v12h-13v8H91v-6h20z" fill="#397083"/>
                 <path d="M183 65h8v11h11v8h-11v11h-8V84h-11v-8h11z" fill="#bcb3cc"/>
-                <path
-                    d="M290 20h28l-8 10v8h-8v10h-8v8h28v8h-10v10h-10v10h-10v10h-10v10h-11v10h-10v10h-8l8-20 7-17 7-20h-26v-8h8V55h8V44h8V33h8v-9h9z"
-                    fill="#ffc964"/>
+                <path d="M290 20h28l-8 10v8h-8v10h-8v8h28v8h-10v10h-10v10h-10v10h-10v10h-11v10h-10v10h-8l8-20 7-17 7-20h-26v-8h8V55h8V44h8V33h8v-9h9z" fill="#ffc964"/>
                 <path d="M290 20h28l-7 9h-16v9h-8v10h-8v10h-8v8h-14V55h8V44h8V33h8v-9h9z" fill="#fff1aa"/>
                 <path d="M337 34h5v6h6v5h-6v6h-5v-6h-6v-5h6zM62 35h4v5h5v4h-5v5h-4v-5h-5v-4h5z" fill="#c0b3c7"/>
             </svg>
-            <h3>{t('Water + lightning', 'Вода + молния')}</h3>
-            <p>{t('Soak your target, then strike with lightning. Electricity deals extra damage to wet targets.', 'Намочи цель, затем ударь молнией. Электричество нанесёт мокрой цели повышенный урон.')}</p>
+            <h3>
+                <Localized text={['Water + lightning', 'Вода + молния']}/>
+            </h3>
+            <p>
+                <Localized text={['Soak your target, then strike with lightning. Electricity deals extra damage to wet targets.', 'Намочи цель, затем ударь молнией. Электричество нанесёт мокрой цели повышенный урон.']}/>
+            </p>
         </div>
     </div>
 </section>

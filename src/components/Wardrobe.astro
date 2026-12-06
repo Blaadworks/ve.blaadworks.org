@@ -1,48 +1,52 @@
 ---
 import PixelIcon from './PixelIcon.astro';
 import {clothing, editableSlots, slotNames} from '../data/wardrobe';
-import {translator} from '../data/language';
+import {localizedAttributes} from '../data/language';
+import Localized from './Localized.astro';
 import RotationHint from './RotationHint.astro';
-const lang = Astro.params.lang === 'ru' ? 'ru' : 'en';
-const t = translator(lang);
+
+const alt = ['A green-eyed character with twin braids, a flower crown and a denim jacket.', 'Героиня с зелёными глазами и двумя косами, в цветочном венке и джинсовке.'];
 ---
 <section class="wrap chapter character" id="character" aria-labelledby="character-title" tabindex="-1">
     <div class="wardrobe">
         <div class="wardrobe-intro">
             <p class="chapter-label">
                 <PixelIcon name="cube"/>
-                {t('Character', 'Персонаж')}</p>
-            <h2 id="character-title">{t('Put together a look', 'Собери свой образ')}</h2>
-            <p>{t('Customize your appearance in the in-game editor. Here you can try on hats, clothes and shoes. Rotate the character to see the outfit from every angle.', 'В игре задай внешность в редакторе. Здесь примерь головной убор, подбери одежду и обувь. Поверни героиню, чтобы рассмотреть наряд со всех сторон.')}</p>
+                <Localized text={['Character', 'Персонаж']}/>
+            </p>
+            <h2 id="character-title">
+                <Localized text={['Put together a look', 'Собери свой образ']}/>
+            </h2>
+            <p>
+                <Localized text={['Customize your appearance in the in-game editor. Here you can try on hats, clothes and shoes. Rotate the character to see the outfit from every angle.', 'В игре задай внешность в редакторе. Здесь примерь головной убор, подбери одежду и обувь. Поверни героиню, чтобы рассмотреть наряд со всех сторон.']}/>
+            </p>
         </div>
         <div class="dressing-stage">
-            <span class="equipment-type">{t('Fitting room', 'Примерочная')}</span>
+            <span class="equipment-type">
+                <Localized text={['Fitting room', 'Примерочная']}/>
+            </span>
             <div class="stage-ring"></div>
             <img class="wardrobe-poster" src="/art/wardrobe-preview.webp" width="836" height="1122" loading="lazy"
-                 alt={t('A green-eyed character with twin braids, a flower crown and a denim jacket.', 'Героиня с зелёными глазами и двумя косами, в цветочном венке и джинсовке.')}/>
+                 alt={alt[0]} data-localized-attributes={JSON.stringify({alt})}/>
             <div class="model-viewport">
-                <canvas hidden tabindex="0"
-                        aria-label={t('Female character model with large eyes', 'Женская модель персонажа с большими глазами')}
-                        aria-describedby="rotate-hint"></canvas>
+                <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['Female character model with large eyes', 'Женская модель персонажа с большими глазами']})} aria-describedby="rotate-hint"></canvas>
             </div>
             <RotationHint id="rotate-hint"/>
         </div>
         <div class="dressing-controls">
             <div class="model-options" hidden>
-                <label class="outfit-auto"><input type="checkbox" name="shuffle"
-                                                  checked/> {t('Try a random outfit every second', 'Случайный наряд каждую секунду')}
+                <label class="outfit-auto"><input type="checkbox" name="shuffle" checked/>
+                    <Localized text={['Try a random outfit every second', 'Случайный наряд каждую секунду']}/>
                 </label>
                 {editableSlots.map(slot => (
                     <div class="slot-row" role="radiogroup" aria-labelledby={`slot-${slot}`}>
-                        <span class="slot-label" id={`slot-${slot}`}>{slotNames[lang][slot]}</span>
+                        <span class="slot-label" id={`slot-${slot}`}>
+                            <Localized text={[slotNames.en[slot], slotNames.ru[slot]]}/>
+                        </span>
                         <div class="choices">
-                            <label title={t('Remove', 'Снять')}><input type="radio" name={slot} value="-1"
-                                                                       aria-label={`${t('Remove', 'Снять')}: ${slotNames[lang][slot]}`}/><span
-                                aria-hidden="true">×</span></label>
+                            <label {...localizedAttributes({title: ['Remove', 'Снять']})}><input type="radio" name={slot} value="-1" {...localizedAttributes({'aria-label': [`Remove: ${slotNames.en[slot]}`, `Снять: ${slotNames.ru[slot]}`]})}/><span aria-hidden="true">×</span></label>
                             {clothing[slot].map(({name}, index) => (
-                                <label title={name[lang]}><input type="radio" name={slot} value={index}
-                                                                 aria-label={name[lang]}/><span><img alt="" width="30"
-                                                                                                     height="30"/></span></label>
+                                <label {...localizedAttributes({title: [name.en, name.ru]})}><input type="radio" name={slot} value={index} {...localizedAttributes({'aria-label': [name.en, name.ru]})}/><span><img alt="" width="30" height="30"/></span></label>
                             ))}
                         </div>
                     </div>
@@ -51,8 +55,9 @@ const t = translator(lang);
         </div>
     </div>
 </section>
-
 <script>
+    import {getLanguage, type Translation} from '../data/language';
+
     const stage = document.querySelector<HTMLElement>('.dressing-stage')!;
     const loader = new IntersectionObserver(async([entry]) => {
         if(!entry.isIntersecting) return;
@@ -63,7 +68,10 @@ const t = translator(lang);
         } catch(error) {
             console.error('Wardrobe preview unavailable', error);
             const hint = stage.querySelector<HTMLElement>('.model-hint')!;
-            hint.textContent = document.documentElement.lang === 'ru' ? 'Трёхмерный просмотр недоступен' : '3D preview unavailable';
+            const message: Translation = ['3D preview unavailable', 'Трёхмерный просмотр недоступен'];
+            const text = hint.querySelector('[data-localized-text]')!;
+            text.setAttribute('data-localized-text', JSON.stringify(message));
+            text.textContent = message[getLanguage() === 'ru' ? 1 : 0];
             hint.hidden = false;
         }
     }, {rootMargin: '250px'});

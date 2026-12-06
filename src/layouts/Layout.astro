@@ -1,46 +1,32 @@
 ---
 import '../styles/site.css';
-import {translator} from '../data/language';
+import {localizedAttributes, type Translation} from '../data/language';
+import {topId} from '../data/anchors';
+import regularFontUrl from '../assets/fonts/minecraft-regular.woff2?url';
 
-const lang = Astro.params.lang ?? 'en';
-const t = translator(lang);
-const title = t('Vanilla Enchanced — An action MMORPG in Minecraft', 'Vanilla Enchanced — Action MMORPG в мире Minecraft');
-const description = t('Vanilla Enchanced is a Minecraft server with a custom mod. Choose how to fight: alternate blades, lunge with a rapier, or strike a wet target with lightning.', 'Vanilla Enchanced — Minecraft-сервер с авторским модом. Выбирай, как сражаться: чередуй клинки, делай выпад рапирой или бей мокрую цель молнией.');
-const englishUrl = new URL('/en/', Astro.site);
-const russianUrl = new URL('/ru/', Astro.site);
-const canonical = t(englishUrl.href, russianUrl.href);
----
-<!doctype html>
-<html lang={lang}>
-<head>
-    <meta charset="utf-8"/>
-    {!Astro.params.lang && <script is:inline>
-        let language = navigator.language.toLowerCase().split('-')[0];
-        try {
-            const saved = localStorage.getItem('site-language');
-            if(saved === 'ru' || saved === 'en') language = saved;
-        } catch {
-        }
-        if(language === 'ru') location.replace('/ru/' + location.search + location.hash);
-        </script>}
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <meta name="description" content={description}/>
-    <meta name="theme-color" content="#191916"/>
-    <meta property="og:locale" content={t('en_US', 'ru_RU')}/>
-    <meta property="og:type" content="website"/>
-    <meta property="og:site_name" content="Vanilla Enchanced"/>
-    <meta property="og:url" content={canonical}/>
-    <meta property="og:title" content={title}/>
-    <meta property="og:description" content={description}/>
-    <link rel="canonical" href={canonical}/>
-    <link rel="alternate" hreflang="en" href={englishUrl}/>
-    <link rel="alternate" hreflang="ru" href={russianUrl}/>
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32"/>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-    <link rel="preload" href="/fonts/minecraft-regular.woff2" as="font" type="font/woff2" crossorigin/>
-    <title>{title}</title>
-</head>
-<body id="top">
-<slot/>
-</body>
+const title: Translation = ['Vanilla Enchanced — An action MMORPG in Minecraft', 'Vanilla Enchanced — Action MMORPG в мире Minecraft'];
+const description: Translation = ['Vanilla Enchanced is a Minecraft server with a custom mod. Choose how to fight: alternate blades, lunge with a rapier, or strike a wet target with lightning.', 'Vanilla Enchanced — Minecraft-сервер с авторским модом. Выбирай, как сражаться: чередуй клинки, делай выпад рапирой или бей мокрую цель молнией.'];
+const canonical = new URL('/', Astro.site);
+---<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta name="description" {...localizedAttributes({content: description})}/>
+        <meta name="theme-color" content="#191916"/>
+        <meta property="og:locale" {...localizedAttributes({content: ['en_US', 'ru_RU']})}/>
+        <meta property="og:type" content="website"/>
+        <meta property="og:site_name" content="Vanilla Enchanced"/>
+        <meta property="og:url" content={canonical}/>
+        <meta property="og:title" {...localizedAttributes({content: title})}/>
+        <meta property="og:description" {...localizedAttributes({content: description})}/>
+        <link rel="canonical" href={canonical}/>
+        <link rel="icon" href="/favicon.ico" sizes="16x16 32x32"/>
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+        <link rel="preload" href={regularFontUrl} as="font" type="font/woff2" crossorigin/>
+        <title data-localized-text={JSON.stringify(title)}>{title[0]}</title>
+    </head>
+<body id={topId}>
+        <slot/>
+    </body>
 </html>

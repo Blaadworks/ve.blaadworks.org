@@ -1,17 +1,15 @@
 ---
-import {translator} from '../data/language';
+import {localizedAttributes} from '../data/language';
 import RotationHint from './RotationHint.astro';
-const t = translator(Astro.params.lang);
+
+const alt = ['Green combat room key', 'Зелёный ключ от боевой комнаты'];
 ---
 <div class="dungeon-art">
     <img src="/art/combat-room-key.png" width="72" height="112" loading="lazy"
-         alt={t('Green combat room key', 'Зелёный ключ от боевой комнаты')}/>
-    <canvas hidden tabindex="0"
-            aria-label={t('3D model of a combat room key', 'Трёхмерная модель ключа от боевой комнаты')}
-            aria-describedby="key-hint"></canvas>
+         alt={alt[0]} data-localized-attributes={JSON.stringify({alt})}/>
+    <canvas hidden tabindex="0" {...localizedAttributes({'aria-label': ['3D model of a combat room key', 'Трёхмерная модель ключа от боевой комнаты']})} aria-describedby="key-hint"></canvas>
     <RotationHint id="key-hint"/>
 </div>
-
 <script>
     const stage = document.querySelector<HTMLElement>('.dungeon-art')!;
     const loader = new IntersectionObserver(async([entry]) => {

@@ -1,16 +1,13 @@
 ---
 import {borderColor, qualityColor} from '../quality/color';
-import {translator} from '../data/language';
+import {localizedAttributes, type Translation} from '../data/language';
 
 interface Props {
     quality: number;
 }
 
 const {quality} = Astro.props;
-const t = translator(Astro.params.lang);
-const ringName = t('Gold ring with ruby', 'Золотое кольцо с рубином');
-const displayName = ringName.toUpperCase();
-const qualityLabel = t('Quality', 'Качество');
+const ringName: Translation = ['Gold ring with ruby', 'Золотое кольцо с рубином'];
 const letters = '/art/quality/lettering.svg#';
 const width = 184;
 const height = 36;
@@ -25,20 +22,15 @@ const edges = [
 ];
 const value = quality.toFixed(4);
 ---
-
-<svg class="ring-tooltip" tabindex="0" xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`}
-     width={width * 3} height={height * 3} shape-rendering="crispEdges" role="img" data-name={ringName}
-     data-quality-label={qualityLabel} aria-label={`${ringName}. ${qualityLabel} ${value}.`}>
+<svg class="ring-tooltip" tabindex="0" xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${width} ${height}`} width={width * 3} height={height * 3} shape-rendering="crispEdges" role="img" {...localizedAttributes({'data-name': ringName, 'data-quality-label': ['Quality', 'Качество']})} aria-label={`${ringName[0]}. Quality ${value}.`}>
     <defs>
         <linearGradient id="rim-colors">
             {Array.from({length: 17}, (_, i) =>
                 <stop offset={i / 16} stop-color={borderColor(quality, i / 16)}/>)}
         </linearGradient>
         {edges.map(({id, x, y, dx, dy}) => (
-            <linearGradient id={`rim-${id}`} href="#rim-colors" gradientUnits="userSpaceOnUse" spreadMethod="repeat"
-                            x1={x} y1={y} x2={x + dx} y2={y + dy}>
-                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${dx} ${dy}`}
-                                  dur="4s" repeatCount="indefinite"/>
+            <linearGradient id={`rim-${id}`} href="#rim-colors" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1={x} y1={y} x2={x + dx} y2={y + dy}>
+                <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to={`${dx} ${dy}`} dur="4s" repeatCount="indefinite"/>
             </linearGradient>
         ))}
     </defs>
@@ -50,23 +42,21 @@ const value = quality.toFixed(4);
     <rect x="100%" transform="translate(-23)" width="23" height="7" fill="url(#rim-top)"/>
     <image href="/art/quality/ring-slot.png" x="6" y="6" width="24" height="24" style="image-rendering: pixelated"/>
     <g data-tooltip-text>
-        {Astro.params.lang === 'ru' ?
-            <>
-                <text x="35" y="16" font-size="10" font-weight="bold"
-                      fill="color-mix(in srgb, var(--ink) 25%, black)">{displayName}</text>
-                <text x="34" y="15" font-size="10" font-weight="bold" fill="var(--ink)">{displayName}</text>
-            </> :
-            <>
-                <use href={`${letters}name`} x="35" y="9" fill="color-mix(in srgb, var(--ink) 25%, black)"/>
-                <use href={`${letters}name`} x="34" y="8" fill="var(--ink)"/>
-            </>}
+        <g data-ring-language="ru">
+            <text x="35" y="16" font-size="10" font-weight="bold" fill="color-mix(in srgb, var(--ink) 25%, black)">{ringName[1].toUpperCase()}</text>
+            <text x="34" y="15" font-size="10" font-weight="bold" fill="var(--ink)">{ringName[1].toUpperCase()}</text>
+        </g>
+        <g data-ring-language="en">
+            <use href={`${letters}name`} x="35" y="9" fill="color-mix(in srgb, var(--ink) 25%, black)"/>
+            <use href={`${letters}name`} x="34" y="8" fill="var(--ink)"/>
+        </g>
         <text x="35" y="27" font-size="10" fill="#2a2a2a">
-            <tspan data-grade>{t('Extraordinary', 'Необычное')}</tspan>
-            <tspan class="advanced-detail">{t(' Ring', ' кольцо')}</tspan>
+            <tspan data-grade>Extraordinary</tspan>
+            <tspan class="advanced-detail" data-localized-text={JSON.stringify([' Ring', ' кольцо'])}>{' Ring'}</tspan>
         </text>
         <text x="34" y="26" font-size="10" fill="#a8a8a8">
-            <tspan data-grade>{t('Extraordinary', 'Необычное')}</tspan>
-            <tspan class="advanced-detail">{t(' Ring', ' кольцо')}</tspan>
+            <tspan data-grade>Extraordinary</tspan>
+            <tspan class="advanced-detail" data-localized-text={JSON.stringify([' Ring', ' кольцо'])}>{' Ring'}</tspan>
         </text>
     </g>
     <svg x="100%" width="1" height={height} overflow="visible">
@@ -79,12 +69,10 @@ const value = quality.toFixed(4);
             </g>
         </g>
         {Array.from(value, (char, i) => (
-            <use data-digit href={`${letters}digit-${char === '.' ? 'dot' : char}`} x={-22 + i * 4 - (i > 1 ? 2 : 0)}
-                 y="1"/>
+            <use data-digit href={`${letters}digit-${char === '.' ? 'dot' : char}`} x={-22 + i * 4 - (i > 1 ? 2 : 0)} y="1"/>
         ))}
     </svg>
 </svg>
-
 <script>
     const tooltip = document.querySelector<SVGSVGElement>('.ring-tooltip')!;
     const text = tooltip.querySelector<SVGGElement>('[data-tooltip-text]')!;

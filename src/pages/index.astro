@@ -9,17 +9,13 @@ import Wardrobe from '../components/Wardrobe.astro';
 import Quality from '../components/Quality.astro';
 import DungeonKey from '../components/DungeonKey.astro';
 import FloatingLogo from '../components/FloatingLogo.astro';
-import {translator} from '../data/language';
-
-export function getStaticPaths() {
-    return [undefined, 'en', 'ru'].map(lang => ({params: {lang}}));
-}
-
-const t = translator(Astro.params.lang);
+import Localized from '../components/Localized.astro';
+import {combatId} from '../data/anchors';
 ---
-
 <Layout>
-    <a class="skip-link" href="#combat">{t('Skip to mechanics', 'К механикам')}</a>
+    <a class="skip-link" href={`#${combatId}`}>
+        <Localized text={['Skip to mechanics', 'К механикам']}/>
+    </a>
     <Header/>
     <main>
         <section class="hero" aria-labelledby="hero-title">
@@ -30,10 +26,15 @@ const t = translator(Astro.params.lang);
             </div>
             <div class="wrap hero-inner">
                 <div class="hero-copy">
-                    <span class="genre"><PixelIcon name="gem" size={13}/> Action MMORPG</span>
+                    <span class="genre">
+                        <PixelIcon name="gem" size={13}/>
+                        Action MMORPG</span>
                     <h1 id="hero-title">Vanilla <span>Enchanced</span></h1>
-                    <p>{t('A Minecraft server where you choose how to fight. Take a blade in each hand or strike with lightning.', 'Minecraft-сервер, где ты выбираешь, как сражаться. Бери по клинку в каждую руку или бей молнией.')}</p>
-                    <a class="mechanics-link" href="#combat">{t('Explore the mechanics', 'Смотреть механики')}
+                    <p>
+                        <Localized text={['A Minecraft server where you choose how to fight. Take a blade in each hand or strike with lightning.', 'Minecraft-сервер, где ты выбираешь, как сражаться. Бери по клинку в каждую руку или бей молнией.']}/>
+                    </p>
+                    <a class="mechanics-link" href={`#${combatId}`}>
+                        <Localized text={['Explore the mechanics', 'Смотреть механики']}/>
                         <PixelIcon name="down" size={19}/>
                     </a>
                 </div>
@@ -51,9 +52,14 @@ const t = translator(Astro.params.lang);
                 <header class="dungeon-heading">
                     <p class="chapter-label">
                         <PixelIcon name="layers"/>
-                        {t('Dungeons', 'Данжи')}</p>
-                    <h2 id="plans-title">{t('A new route every time', 'Каждый раз новый маршрут')}</h2>
-                    <p>{t('Each run generates a new path through the dungeon rooms. Dungeons vary in size and difficulty.', 'При каждом прохождении данж генерируется процедурно: комнаты соединяются в новый маршрут. Подземелья различаются по размеру и сложности.')}</p>
+                        <Localized text={['Dungeons', 'Данжи']}/>
+                    </p>
+                    <h2 id="plans-title">
+                        <Localized text={['A new route every time', 'Каждый раз новый маршрут']}/>
+                    </h2>
+                    <p>
+                        <Localized text={['Each run generates a new path through the dungeon rooms. Dungeons vary in size and difficulty.', 'При каждом прохождении данж генерируется процедурно: комнаты соединяются в новый маршрут. Подземелья различаются по размеру и сложности.']}/>
+                    </p>
                 </header>
             </div>
         </section>

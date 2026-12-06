@@ -1,5 +1,6 @@
 import {IdleAnimation, PlayerObject} from 'skinview3d';
 import {CanvasTexture, NearestFilter, SRGBColorSpace} from 'three';
+import {getLanguage} from '../data/language';
 import {mountLitItem} from '../itemViewer';
 import {clothing, editableSlots, type Outfit, type Slot, slots} from '../data/wardrobe';
 import {prepareSkin} from './skin';
@@ -11,7 +12,6 @@ export async function mountWardrobe(stage: HTMLElement) {
     const options = wardrobe.querySelector<HTMLElement>('.model-options')!;
     const auto = options.querySelector<HTMLInputElement>('[name="shuffle"]')!;
     const choices = options.querySelectorAll<HTMLInputElement>('[type="radio"]');
-    const lang = document.documentElement.lang === 'ru' ? 'ru' : 'en';
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const outfit = Object.fromEntries(slots.map(slot => [slot, clothing[slot].length ? 0 : -1])) as Outfit;
     for(const input of choices) {
@@ -50,14 +50,19 @@ export async function mountWardrobe(stage: HTMLElement) {
         animate: delta => idle.update(player, delta),
     });
 
-    function dress() {
-        texture.image = compose(outfit);
-        texture.needsUpdate = true;
-        for(const input of choices) input.checked = Number(input.value) === outfit[input.name as Slot];
+    function describeOutfit() {
+        const lang = getLanguage();
         const worn = slots.filter(slot => outfit[slot] >= 0)
             .map(slot => clothing[slot][outfit[slot]].name[lang].toLowerCase());
         const description = lang === 'ru' ? 'Героиня с большими глазами. Надето' : 'Character with large eyes. Wearing';
         canvas.setAttribute('aria-label', `${description}: ${worn.join(', ') || (lang === 'ru' ? 'ничего' : 'nothing')}.`);
+    }
+
+    function dress() {
+        texture.image = compose(outfit);
+        texture.needsUpdate = true;
+        for(const input of choices) input.checked = Number(input.value) === outfit[input.name as Slot];
+        describeOutfit();
         render();
     }
 
@@ -89,6 +94,7 @@ export async function mountWardrobe(stage: HTMLElement) {
         playback();
     }).observe(stage);
     document.addEventListener('visibilitychange', playback);
+    document.addEventListener('site-language-change', describeOutfit);
     motion.addEventListener('change', () => {
         if(motion.matches) auto.checked = false;
         playback();

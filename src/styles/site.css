@@ -1,13 +1,13 @@
 @font-face {
     font-family: 'Minecraft Bitmap';
-    src: url('/fonts/minecraft-regular.woff2') format('woff2');
+    src: url('../assets/fonts/minecraft-regular.woff2') format('woff2');
     font-weight: 400;
     font-display: swap;
 }
 
 @font-face {
     font-family: 'Minecraft Bitmap';
-    src: url('/fonts/minecraft-bold.woff2') format('woff2');
+    src: url('../assets/fonts/minecraft-bold.woff2') format('woff2');
     font-weight: 700;
     font-display: swap;
 }
@@ -19,8 +19,8 @@
     --ash: #c1bcb1;
     --brass: #f4bd69;
     --line: #44423a;
-    --display: 'Minecraft Bitmap', monospace;
-    font-family: var(--display);
+    --display: 'Minecraft Bitmap';
+    font-family: var(--display), monospace;
     color: var(--paper);
     background: var(--soot);
     font-size: 16px;
@@ -78,10 +78,6 @@ section[tabindex="-1"]:focus {
 
 .chapter {
     padding-block: 60px 70px;
-}
-
-h1, h2, h3, .brand {
-    font-family: var(--display);
 }
 
 h2 {
@@ -165,7 +161,7 @@ h2 {
 
 .edition {
     color: #beb6a6;
-    font: 16px/1 var(--display);
+    font: 16px/1 var(--display), monospace;
 }
 
 .edition svg {
@@ -190,7 +186,7 @@ h2 {
 }
 
 .hero-room {
-    background: url('/art/armory.webp') center 53% / cover no-repeat;
+    background: url('../assets/armory.webp') center 53% / cover no-repeat;
     transform: scaleX(-1);
 }
 
@@ -220,7 +216,7 @@ h2 {
     background: #292419cc;
     border: 1px solid #80633a;
     color: #ffca78;
-    font: 600 14px/1.25 var(--display);
+    font: 600 14px/1.25 var(--display), monospace;
     letter-spacing: .07em;
     text-transform: uppercase;
 }
@@ -434,11 +430,10 @@ h1 span {
     position: absolute;
     inset: 7px;
     z-index: 2;
-    background: linear-gradient(currentColor 0 0) 0 0 / 8px 1px, linear-gradient(currentColor 0 0) 0 0 / 1px 8px,
-    linear-gradient(currentColor 0 0) 100% 0 / 8px 1px, linear-gradient(currentColor 0 0) 100% 0 / 1px 8px,
-    linear-gradient(currentColor 0 0) 0 100% / 8px 1px, linear-gradient(currentColor 0 0) 0 100% / 1px 8px,
-    linear-gradient(currentColor 0 0) 100% 100% / 8px 1px, linear-gradient(currentColor 0 0) 100% 100% / 1px 8px;
-    background-repeat: no-repeat;
+    background: linear-gradient(currentColor 0 0) 0 0 / 8px 1px no-repeat, linear-gradient(currentColor 0 0) 0 0 / 1px 8px no-repeat,
+    linear-gradient(currentColor 0 0) 100% 0 / 8px 1px no-repeat, linear-gradient(currentColor 0 0) 100% 0 / 1px 8px no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 8px 1px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 1px 8px no-repeat,
+    linear-gradient(currentColor 0 0) 100% 100% / 8px 1px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / 1px 8px no-repeat;
     color: var(--light);
     opacity: .75;
 }
@@ -649,7 +644,7 @@ h1 span {
 }
 
 .spell dt {
-    font: 600 23px/1.1 var(--display);
+    font: 600 23px/1.1 var(--display), monospace;
     margin-bottom: 5px;
 }
 
@@ -837,8 +832,34 @@ h1 span {
     color: var(--ash);
 }
 
-.quality-demo {
+.quality-preview {
     --ink: #8edb48;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.quality-control {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    width: min(100%, 20rem);
+    color: var(--ash);
+    font-size: .8125rem;
+}
+
+.quality-control input {
+    display: block;
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+}
+
+.quality-demo {
     --plate: #2d3028;
     --edge: #535944;
     --light: #a0a884;
@@ -847,7 +868,6 @@ h1 span {
     --pixel: 3px;
     width: 100%;
     max-width: calc(var(--tooltip-width) * var(--pixel) + 2 * var(--inset) + 2px);
-    justify-self: center;
     padding: var(--inset);
 }
 
@@ -855,6 +875,10 @@ h1 span {
     width: 100%;
     height: auto;
     overflow: visible;
+}
+
+:lang(en) > [data-ring-language="ru"], :lang(ru) > [data-ring-language="en"] {
+    display: none;
 }
 
 .advanced-detail {
@@ -922,7 +946,7 @@ footer {
 
 .footer-main {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
     gap: 32px;
     padding-block: 42px 28px;
 }
@@ -934,7 +958,7 @@ footer {
     letter-spacing: normal;
 }
 
-.footer-main address {
+.footer-links {
     display: grid;
     align-content: start;
     justify-items: start;
@@ -943,10 +967,14 @@ footer {
     overflow-wrap: anywhere;
 }
 
-.footer-main address a {
+.footer-links a {
     display: inline-flex;
     align-items: center;
     gap: 9px;
+}
+
+.footer-links svg {
+    flex-shrink: 0;
 }
 
 .footer-main p, .footer-notice, .footer-inner small {
@@ -1124,8 +1152,12 @@ footer a:hover {
     }
 
     .footer-main {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 24px;
+    }
+
+    .footer-main > :first-child {
+        grid-column: 1 / -1;
     }
 
     .quality-demo {

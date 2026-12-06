@@ -1,0 +1,9 @@
+---
+import type {Translation} from '../data/language';
+
+interface Props {
+    text: Translation;
+}
+
+const {text} = Astro.props;
+---<span data-localized-text={JSON.stringify(text)}>{text[0]}</span>
